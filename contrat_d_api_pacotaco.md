@@ -106,3 +106,15 @@ Content-Type: application/json
   "champ": "lignes[0].quantite"
 }
 ```
+## À vérifier avant l'oral
+
+| Vérification | OK ? |
+| --- | --- |
+| Les URL sont des noms au pluriel, sans verbe | <br> |
+| Chaque action utilise la bonne méthode HTTP | <br> |
+| Aucun GET ne modifie de données | <br> |
+| Chaque endpoint a son code de succès et ses codes d'erreur | <br> |
+| Les filtres et la pagination passent en paramètres | <br> |
+| Toutes les erreurs ont la même forme JSON | <br> |
+| Les routes commencent par /v1 | <br> |
+| Bonus : des liens hypermédia dans les réponses | <br> |
