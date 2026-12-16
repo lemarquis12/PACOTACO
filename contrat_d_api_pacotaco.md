@@ -2,21 +2,26 @@
 
 Architecture RESTful (Niveau 2 de Richardson) conçue pour alimenter le site _Mobile First_, la borne de commande et l'écran cuisine depuis un back-end unique en Go.
 
-## 1. Endpoints (`/v1`)
+## 1. Endpoints nécessaires pour les écrans de la maquette
 
-| Méthode    | URL                     | Description                                                 | Envoie              | Reçoit                     | Codes HTTP          |
-| ---------- | ----------------------- | ----------------------------------------------------------- | ------------------- | -------------------------- | ------------------- |
-| **GET**    | `/v1/plats`             | Lister et filtrer le menu (`?vegetarien=true`, `?q=poulet`) | \-                  | Liste de plats             | `200`               |
-| **GET**    | `/v1/plats/{id}`        | Consulter le détail d'un plat et ses allergènes             | \-                  | Le plat demandé            | `200`, `404`        |
-| **POST**   | `/v1/plats`             | Ajouter un nouveau menu à la carte (Admin)                  | Un objet plat       | Le plat créé               | `201`, `400`        |
-| **PATCH**  | `/v1/plats/{id}`        | Modifier le prix ou la disponibilité d'un plat (Admin)      | Champs modifiés     | Le plat mis à jour         | `200`, `400`, `404` |
-| **GET**    | `/v1/emplacements`      | Localiser le food truck et voir ses horaires                | \-                  | Liste d'emplacements       | `200`               |
-| **PATCH**  | `/v1/emplacements/{id}` | Mettre à jour le lieu actif du camion (Admin)               | Nouveau lieu/statut | L'emplacement mis à jour   | `200`, `400`, `404` |
-| **POST**   | `/v1/commandes`         | Passer une précommande et réserver un créneau               | Une commande        | La commande créée          | `201`, `400`, `409` |
-| **GET**    | `/v1/commandes`         | Lister la file d'attente paginée (`?page=1&limite=20`)      | \-                  | Liste paginée de commandes | `200`               |
-| **GET**    | `/v1/commandes/{id}`    | Suivre l'état d'une commande et le coupe-file               | \-                  | La commande demandée       | `200`, `404`        |
-| **PATCH**  | `/v1/commandes/{id}`    | Changer le statut (`en_preparation`, `prete`)               | Nouveau statut      | La commande mise à jour    | `200`, `400`, `404` |
-| **DELETE** | `/v1/commandes/{id}`    | Annuler une commande avant sa préparation                   | \-                  | \-                         | `204`, `404`, `409` |
+| **Écran de la maquette** | **Endpoint** | **Données nécessaires / action** |
+| --- | --- | --- |
+| Accueil | GET /v1/menus/a-la-une | Nom, visuel, prix et mise en avant des menus. |
+| Connexion | POST /v1/auth/sessions | Vérifie e-mail et mot de passe ; renvoie la session et le rôle. |
+| Le menu | GET /v1/menus | Liste des huit menus : nom, photo, description courte et prix. |
+| Fiche Menu 1 à 8 | GET /v1/menus/{menuId} | Détail du menu choisi : description, ingrédients, allergènes, photo, prix, disponibilité. |
+| Validation de commande | GET /v1/paniers/{panierId} | Menu sélectionné, quantité, prix et total avant validation. |
+| Validation de commande | POST /v1/commandes | Crée la commande à partir du panier et renvoie son identifiant et son statut. |
+| Suivi / confirmation | GET /v1/commandes/{commandeId} | Statut, récapitulatif, montant et éventuelle position dans la file. |
+| Confidentialité | GET /v1/pages/confidentialite | Texte de la politique de confidentialité. |
+| On se retrouve ? / contact | GET /v1/contacts | Adresse, horaires, téléphone et courriel affichés. |
+| Admin : liste des menus | GET /v1/admin/menus | Menus existants et informations utiles pour les gérer. |
+| Admin : modifier un menu | PATCH /v1/admin/menus/{menuId} | Met à jour les champs modifiés : nom, prix, description ou disponibilité. |
+| Ajouter menu | POST /v1/admin/menus | Crée un menu avec nom, description, prix et image. |
+| Commande reçue / préparation | GET /v1/commandes/{commandeId} | État actuel de la commande et message de progression. |
+| Nouvelle commande / notification | GET /v1/admin/commandes?statut=nouvelle | Commandes reçues à afficher à l’administrateur. |
+| C’est validé ! | PATCH /v1/admin/commandes/{commandeId} | Passe la commande au statut validée ou en préparation. |
+| Mes stats (du mois) | GET /v1/admin/statistiques?periode=mois | Menus les plus vendus, revenus et classement du mois. |
 
 ## 2. Exemples de représentations JSON
 
